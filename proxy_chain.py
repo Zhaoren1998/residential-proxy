@@ -8,9 +8,9 @@ import base64
 LOCAL_PORT = 18888
 LADDER_HOST = '127.0.0.1'
 LADDER_PORT = 6738
-PROXY_HOST = '204.0.30.217'
-PROXY_PORT = 44001
-PROXY_AUTH = base64.b64encode(b'aLU696c3d75d92eb:HadU34DioP1qRQEjlR').decode()
+PROXY_HOST = '207.168.116.104'
+PROXY_PORT = 2333
+PROXY_AUTH = base64.b64encode(b'kgv57arca80:ETgAb1v').decode()
 
 
 def pipe(src, dst):
@@ -33,7 +33,7 @@ def pipe(src, dst):
 def build_tunnel():
     """Build tunnel through ladder to residential proxy"""
     ladder = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    ladder.settimeout(30)
+    ladder.settimeout(10)
     ladder.connect((LADDER_HOST, LADDER_PORT))
 
     # CONNECT to residential proxy through ladder
@@ -44,6 +44,7 @@ def build_tunnel():
         ladder.close()
         raise ConnectionError(f"Failed to connect to residential proxy: {resp.strip()}")
 
+    ladder.settimeout(None)
     return ladder
 
 
